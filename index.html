@@ -829,6 +829,10 @@
 .skool-mark{font-weight:800;font-size:20px;letter-spacing:-.02em;display:inline-flex;gap:0}
 .skool-mark b:nth-child(1){color:#4F7CFF}.skool-mark b:nth-child(2){color:#FF4F4F}.skool-mark b:nth-child(3){color:#FFC83D}.skool-mark b:nth-child(4){color:#4FD36B}.skool-mark b:nth-child(5){color:#B26BFF}
 .skool-btn{align-self:flex-start;margin-top:4px;background:#29FBEA;color:#1A0512;font-weight:700;font-size:15px;padding:10px 18px;border-radius:999px}
+.skool-wrap{position:relative;display:flex}
+.skool-wrap>.skool-box{flex:1}
+.skool-ig{position:absolute;top:10px;right:10px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(15,8,28,.55);border:1px solid rgba(255,255,255,.28);color:#EBDDFF;text-decoration:none;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.04em;backdrop-filter:blur(4px);transition:background .2s,color .2s,border-color .2s}
+.skool-ig:hover{background:rgba(41,251,234,.18);color:#29FBEA;border-color:#29FBEA}
 .shop-box{border-radius:18px;padding:18px 20px;background:var(--bg-raised);border:2px solid var(--accent);display:flex;flex-direction:column;gap:10px}
 .shop-box h2{margin:0;font-size:clamp(20px,3vw,26px);color:var(--ink)}
 .shop-box .shop-sub{margin:0;font-size:14px;color:var(--ink-dim)}
@@ -837,7 +841,19 @@
 .shop-links a:nth-child(2){background:var(--accent-3);color:#fff}
 .shop-links a:nth-child(3){background:var(--accent-2);color:#0D0716}
 .shop-links a:hover{transform:translateX(4px)}
-@media(max-width:760px){.biz-top{grid-template-columns:1fr}.skool-box img{width:34%}}
+#tt-dialog{border:0;padding:0;background:transparent;max-width:min(520px,92vw);width:100%;color:var(--ink)}
+#tt-dialog::backdrop{background:rgba(10,4,20,.65);backdrop-filter:blur(3px)}
+.tt-card{position:relative;background:var(--bg-raised);border:2px solid var(--accent);border-radius:18px;padding:22px 20px 20px;display:flex;flex-direction:column;gap:10px}
+.tt-card h2{margin:0;font-size:clamp(20px,3vw,26px);color:var(--ink)}
+.tt-sub{margin:0 0 4px;font-size:14px;color:var(--ink-dim)}
+.tt-close{position:absolute;top:10px;right:12px;width:34px;height:34px;border-radius:50%;border:1px solid var(--accent);background:transparent;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.tt-shop{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;text-decoration:none;padding:12px 16px;border-radius:12px;background:var(--accent);color:var(--accent-ink);transition:transform .15s}
+.tt-shop:nth-of-type(2){background:var(--accent-3);color:#fff}
+.tt-shop:nth-of-type(3){background:var(--accent-2);color:#0D0716}
+.tt-shop b{font-size:16px}.tt-shop small{grid-column:1;font-size:12.5px;opacity:.9;line-height:1.35}.tt-shop span{grid-row:1/3;grid-column:2;font-weight:700}
+.tt-shop:hover{transform:translateX(4px)}
+
+@media(max-width:760px){.biz-top{grid-template-columns:1fr}.skool-box img{width:34%}.skool-ig{top:auto;bottom:10px}.skool-wrap .skool-txt{padding-bottom:50px}}
 </style>
 
 <div class="live-bar"><a href="https://www.youtube.com/channel/UCv-oPDGSdlg4eLYiXZLkNBQ/live" target="_blank" rel="noopener"><span class="live-dot"></span>LIVE NOW — Athalias 24/7 Radio: real music + real facts, playing right now →</a></div><nav class="site-nav">
@@ -872,6 +888,7 @@
 </nav>
 
 <section class="biz-top" aria-label="Join and shop">
+  <div class="skool-wrap">
   <a class="skool-box" href="https://www.skool.com/musiccollabnetwork-3459" target="_blank" rel="noopener">
     <img src="skool-community.jpg" alt="Music Collab Network community" loading="eager">
     <div class="skool-txt">
@@ -881,16 +898,39 @@
       <span class="skool-btn">Join the community →</span>
     </div>
   </a>
+  <a class="skool-ig" href="https://www.instagram.com/skoolofmcn/" target="_blank" rel="noopener" aria-label="Follow our Skool community on Instagram" title="Follow @skoolofmcn on Instagram">
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>
+    <span>@skoolofmcn</span>
+  </a>
+  </div>
   <div class="shop-box">
     <h2>Shop Athalias Studios</h2>
     <p class="shop-sub">Clothing and merch. Pick your store:</p>
     <div class="shop-links">
       <a href="https://www.depop.com/athaliasstudios/" target="_blank" rel="noopener">Depop <span>→</span></a>
-      <a href="https://www.tiktok.com/@skatetribune" target="_blank" rel="noopener">TikTok Shop <span>→</span></a>
+      <a href="https://www.tiktok.com/@skatetribune" id="tt-open" target="_blank" rel="noopener" aria-haspopup="dialog">TikTok Shops <span>→</span></a>
       <a href="https://www.mercari.com/u/athaliasstudios/" target="_blank" rel="noopener">Mercari <span>→</span></a>
     </div>
   </div>
 </section>
+<dialog id="tt-dialog" aria-labelledby="tt-title">
+  <div class="tt-card">
+    <button type="button" class="tt-close" id="tt-close" aria-label="Close">×</button>
+    <h2 id="tt-title">Our TikTok Shops</h2>
+    <p class="tt-sub">Three shops, three kinds of gear. Pick the one you want:</p>
+    <a class="tt-shop" href="https://www.tiktok.com/@skatetribune" target="_blank" rel="noopener"><b>Skateboarding Gear</b><small>Decks, trucks, wheels and everything for the street and the park · @skatetribune</small><span>→</span></a>
+    <a class="tt-shop" href="https://www.tiktok.com/@athaliasstudios" target="_blank" rel="noopener"><b>Music Production Gear</b><small>Studio and beat-making equipment · @athaliasstudios</small><span>→</span></a>
+    <a class="tt-shop" href="https://www.tiktok.com/@fourstarretros" target="_blank" rel="noopener"><b>Nike Jordans</b><small>Retro Jordans and Nikes · @fourstarretros</small><span>→</span></a>
+  </div>
+</dialog>
+<script>
+(function(){var d=document.getElementById('tt-dialog'),o=document.getElementById('tt-open'),c=document.getElementById('tt-close');
+if(!d||!o||typeof d.showModal!=='function')return;
+o.addEventListener('click',function(e){e.preventDefault();d.showModal();});
+c.addEventListener('click',function(){d.close();});
+d.addEventListener('click',function(e){if(e.target===d)d.close();});})();
+</script>
+
 
 <header class="hero" id="top">
   <div class="wrap hero-grid">
